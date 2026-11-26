@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* LOKYNEX design tokens — RGB channels. */
+:root {
+  --porcelain: 245 245 243;  /* #F5F5F3 */
+  --paper: 255 255 255;      /* #FFFFFF */
+  --graphite: 28 28 30;      /* #1C1C1E */
+  --ink: 10 10 11;           /* #0A0A0B */
+  --slate: 99 99 105;        /* #636369 — 5.9:1 on porcelain */
+  --hairline: 223 223 219;   /* #DFDFDB */
+  --steel: 44 106 151;       /* #2C6A97 — accent, 5.6:1 on white */
+  --steel-soft: 226 236 244; /* #E2ECF4 */
+  --steel-glow: 141 190 224; /* #8DBEE0 — accent on dark */
+  --sale: 194 59 46;         /* #C23B2E */
+  --ok: 46 125 91;           /* #2E7D5B */
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --porcelain: 14 14 16;
+  --paper: 28 28 30;
+  --graphite: 242 242 240;
+  --ink: 255 255 255;
+  --slate: 160 160 166;
+  --hairline: 52 52 56;
+  --steel: 141 190 224;
+  --steel-soft: 33 48 60;
+  color-scheme: dark;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-porcelain font-sans text-graphite antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-steel; }
+  ::selection { background: rgb(var(--steel) / 0.22); }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-shell px-4 sm:px-6 lg:px-10; }
+  .hairline-b { @apply border-b border-hairline; }
+}

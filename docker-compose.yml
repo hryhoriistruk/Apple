@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:16-alpine
+    env_file: .env
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
+      interval: 5s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+  backend:
+    build: ./backend
+    env_file: .env
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:8000"
+    volumes: ["./backend:/app"]
+    ports: ["8000:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_started}
+  worker:
+    build: ./backend
+    env_file: .env
+    command: celery -A config worker -l info
+    volumes: ["./backend:/app"]
+    depends_on: [backend, redis]
+  frontend:
+    build: ./frontend
+    env_file: .env
+    command: npm run dev
+    volumes: ["./frontend:/app", "/app/node_modules", "/app/.next"]
+    ports: ["3000:3000"]
+    depends_on: [backend]
+volumes:
+  pgdata:

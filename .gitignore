@@ -1,0 +1,32 @@
+.env
+node_modules/
+.next/
+__pycache__/
+*.pyc
+.venv/
+media/
+staticfiles/
+# Archives
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.sqlite3
+db.sqlite3
+
+# Node
+node_modules/
+.next/
+.env.local
+.env
+
+# IDE
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,25 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Apple Icon -->
+  <path d="M100 30C85 30 75 40 70 50C65 60 65 75 70 85C75 95 85 100 100 100C115 100 125 95 130 85C135 75 135 60 130 50C125 40 115 30 100 30Z" fill="url(#appleGradient)" opacity="0.9"/>
+  <path d="M100 100C80 100 65 110 55 130C45 150 45 170 55 180C65 190 85 195 100 195C115 195 135 190 145 180C155 170 155 150 145 130C135 110 120 100 100 100Z" fill="url(#appleGradient)" opacity="0.9"/>
+  <path d="M70 50C65 45 60 40 55 42C50 44 48 50 50 55C52 60 58 62 65 60" fill="url(#appleGradient)" opacity="0.9"/>
+  
+  <!-- LN Monogram -->
+  <text x="100" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="48" fill="url(#metalGradient)" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">LN</text>
+  
+  <!-- Gradients -->
+  <defs>
+    <linearGradient id="appleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E8E8E8;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#C0C0C0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#A0A0A0;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="metalGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:1" />
+      <stop offset="25%" style="stop-color:#D4D4D4;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#A0A0A0;stop-opacity:1" />
+      <stop offset="75%" style="stop-color:#D4D4D4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFFFFF;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+</svg>
