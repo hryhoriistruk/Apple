@@ -40,7 +40,7 @@ export default function TradeInPage() {
           <div className="max-w-3xl space-y-8">
             <section>
               <div className="flex items-center gap-3 mb-4">
-                <RefreshCcw size={24} className="text-steel" />
+                <RefreshCw size={24} className="text-steel" />
                 <h2 className="font-semibold text-xl">How It Works</h2>
               </div>
               <ol className="list-decimal list-inside space-y-2 text-slate">
